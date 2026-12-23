@@ -1,0 +1,32 @@
+# Generated website, packages and test output
+/dist/
+/ContestPulse-public.zip
+/node_modules/
+/coverage/
+/test-results/
+/playwright-report/
+*.log
+
+# Credentials and local state
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*.bin
+*.session
+.wrangler/
+sessions/
+storageState*.json
+
+# Development notes and obsolete mockups
+/plan.md
+/previews/desktop.png
+/previews/laptop.png
+/previews/mobile.png
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

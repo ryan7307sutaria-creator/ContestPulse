@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101013">
+<title>ContestPulse</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body class="welcome">
+<header hidden><nav class="wrap">
+  <div class="brand"><img alt="" src="./icon.svg" width="42" height="32">CONTEST<span>PULSE</span></div>
+  <div class="spacer"></div>
+  <span class="flag" id="mode"></span>
+  <button id="private" aria-label="Manage friends" data-icon="users">Friends</button>
+  <button id="settings" class="primary" data-icon="edit">Change contest</button>
+</nav></header>
+<main class="wrap" hidden>
+  <section class="session">
+    <div class="banner">
+      <div class="identity">
+        <div class="eyebrow" id="phase"></div>
+        <h1 id="title"></h1>
+        <div class="profile"><span id="avatar"></span><b id="user"></b><span id="eventId"></span></div>
+      </div>
+      <img id="car" src="./racer.svg" alt="">
+      <div class="timer"><span class="eyebrow" id="clockLabel"></span><b id="clock"></b><progress id="progress" aria-label="Contest progress" max="1" value="0"></progress></div>
+    </div>
+    <div id="metrics"></div>
+  </section>
+  <div class="sectionHead"><h2>Problem tracker</h2><button class="flat" id="reset" hidden>Show all</button><div class="spacer"></div><span id="total"></span></div>
+  <section id="problems" aria-label="Filter by problem"></section>
+  <div id="health"><span id="healthState"></span><span id="statusAge"></span><span id="boardAge"></span><button class="flat" id="retry" hidden>Reconnect</button></div>
+  <div id="notice" role="status"></div>
+  <div class="layout" data-view="history">
+    <div class="personal">
+    <section id="latest" aria-live="polite"></section>
+    <div id="tabs" class="tabs" aria-label="Show panel"><button data-panel="history">Attempts</button><button data-panel="friends">Friends</button><button data-panel="overall">Overall</button></div>
+    <section id="history" class="panel">
+      <div class="head">
+        <h2>My submissions <span id="count"></span></h2>
+        <select id="filter" aria-label="Verdict">
+          <option value="">All verdicts</option><option value="pass">Passed</option><option value="wait">Pending</option><option value="fail">Failed</option><option value="partial">Partial</option>
+        </select>
+      </div>
+      <div class="subhead" id="types" hidden><label for="kind">Participation</label><select id="kind"></select></div>
+      <div id="statusError" class="error" role="status"></div>
+      <div id="attempts" class="scroll"></div>
+      <div class="foot" id="historyFoot"></div>
+    </section>
+    </div>
+    <div class="towers">
+      <section id="friends" class="panel">
+        <div class="head"><h2>Friends <span id="friendCount"></span></h2><button id="manage" class="flat">Connect</button></div>
+        <div id="listStatus" class="foot"></div>
+        <div class="error" id="friendsError"></div>
+        <div id="group" class="scroll"></div>
+        <div class="foot" id="unranked"></div>
+      </section>
+      <section id="overall" class="panel">
+        <div class="head"><h2>Overall <span id="fieldSize"></span></h2>
+          <div class="tabs"><button id="around">Around me</button><button id="leaders">Leaders</button></div>
+        </div>
+        <div id="boardError" class="error" role="status"></div>
+        <div class="search"><input id="search" type="search" placeholder="Find a handle or team" aria-label="Find a handle or team" autocomplete="off"></div>
+        <div id="field" class="scroll"></div>
+        <div id="page" class="foot"><button id="prev">Previous</button><span id="range"></span><button id="next">Next</button></div>
+      </section>
+    </div>
+  </div>
+  <footer><span>ContestPulse &nbsp; / &nbsp; Codeforces</span><a href="https://codeforces.com/contests" target="_blank" rel="noreferrer">Contest calendar ↗</a></footer>
+</main>
+<dialog id="setup" open aria-labelledby="setupTitle">
+  <div class="intro">
+    <div class="brand"><img alt="" src="./icon.svg" width="44" height="32">CONTEST<span>PULSE</span></div>
+    <img src="./racer.svg" alt="" class="introCar">
+  </div>
+  <form id="setupForm">
+    <div class="head"><h2 id="setupTitle">Track a contest</h2><button type="button" class="close" aria-label="Close">×</button></div>
+    <p id="setupHelp">Follow your submissions, friends and standings in one place.</p>
+    <label for="handle">Codeforces handle</label><input required id="handle" placeholder="Your handle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32">
+    <label for="contest">Contest ID or URL <small>Optional</small></label><input id="contest" placeholder="Auto-detect active contest" autocomplete="off">
+    <label class="check"><input type="checkbox" id="remember">Remember this handle and contest</label>
+    <p id="switchWarn" hidden>Changing handles disconnects your friends and removes the saved list from this browser.</p>
+    <div class="error" id="formError" role="alert"></div>
+    <div class="actions"><button class="primary" id="go">Find contest</button></div>
+    <button type="button" class="flat" id="previous" hidden></button>
+    <div id="choices"></div>
+    <button type="button" class="flat" id="forgetDevice" hidden>Forget this device</button>
+  </form>
+</dialog>
+<dialog id="auth" aria-labelledby="authTitle">
+  <form id="friendForm" autocomplete="off">
+    <div class="head"><h2 id="authTitle">Connect friends</h2><button type="button" class="close" aria-label="Close">×</button></div>
+    <div id="newKey">
+      <p>Generate a key in <a href="https://codeforces.com/settings/api" target="_blank" rel="noreferrer">Codeforces API settings ↗</a> for <b id="owner"></b>. The list belongs to the key owner. Never enter your Codeforces password here.</p>
+      <label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="new-password" required maxlength="128">
+      <label for="secret">API secret</label><input id="secret" type="password" autocomplete="new-password" required maxlength="128">
+      <label class="check"><input type="checkbox" id="rememberFriends">Remember my friends on this browser</label>
+      <p class="privacy">Saves the handles and import time. Anyone using this browser profile can see the list.</p>
+      <!-- local-connection:start -->
+      <label class="check"><input type="checkbox" id="saveKey">Remember with Windows encryption</label>
+      <p>By default the connection lasts for this browser session. Credentials are used locally to request friends.</p>
+      <!-- local-connection:end -->
+    </div>
+    <div id="linked" hidden><p id="friendSummary"></p>
+      <button type="button" id="refreshList">Refresh friend list</button>
+      <p>Disconnect removes the saved list. You can revoke your key in <a href="https://codeforces.com/settings/api" target="_blank" rel="noreferrer">Codeforces settings ↗</a>.</p>
+    </div>
+    <div class="error" role="alert" id="authError"></div>
+    <div class="actions"><button type="button" class="close">Cancel</button><button id="connect" class="primary">Connect friends</button><button type="button" id="disconnect" hidden>Disconnect</button></div>
+  </form>
+</dialog>
+</body>
+</html>
