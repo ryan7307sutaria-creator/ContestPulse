@@ -1,6 +1,6 @@
 # ContestPulse
 
-**[Open the live dashboard](https://lively-recipe-35a1.ryan7307sutaria.workers.dev/)** · [Run locally](#run-locally) · [Deploy your own copy](HOSTING.md) · [Report an issue](https://github.com/ryan7307sutaria-creator/ContestPulse/issues)
+**[Open the live dashboard](https://green-heart-7675.ryan7307sutaria.workers.dev/)** · [Run locally](#run-locally) · [Deploy your own copy](HOSTING.md) · [Report an issue](https://github.com/ryan7307sutaria-creator/ContestPulse/issues)
 
 ContestPulse is a read-only, F1-inspired dashboard for Codeforces. Submit a solution on Codeforces, move on to the next problem, and follow judging, friends and the official standings from one screen.
 
@@ -8,13 +8,13 @@ ContestPulse is a read-only, F1-inspired dashboard for Codeforces. Submit a solu
 
 ## Try it
 
-1. Open [ContestPulse](https://lively-recipe-35a1.ryan7307sutaria.workers.dev/). If you see sample data, select **Track contest**.
+1. Open [ContestPulse](https://green-heart-7675.ryan7307sutaria.workers.dev/). If a remembered round is already open, select **Change contest**.
 2. Enter a Codeforces handle. Leave the contest field blank to find a running round, or paste a contest ID or URL.
 3. Select **Find contest**. If several divisions are running, choose the one you entered.
 
 For a quick check outside a live round, try public handle `toan149` and contest ID `2304`. Public tracking needs no password, API key or registration.
 
-> **Deployment status** — The linked site currently opens in demo mode. This repository includes a newer setup screen and an optional saved friend list. Publishing the latest static build enables both changes.
+Select **Remember this handle and contest** to resume an active round when you return. After it ends, you can reopen it or pick another contest.
 
 [Desktop setup preview](previews/start.png) · [Mobile setup preview](previews/start-mobile.png)
 
@@ -40,7 +40,7 @@ The clock ticks every second. During coding, ContestPulse targets a submission c
 
 1. Track **your own** handle, then open **Friends**.
 2. Create a dedicated key in [Codeforces API settings](https://codeforces.com/settings/api). Enter the key and secret only in a deployment you trust. Never enter your Codeforces password.
-3. In the latest build, select **Remember my friends on this browser** if you want to reuse the list on this device. Choose **Connect friends**.
+3. Select **Remember my friends on this browser** if you want to reuse the list on this device. Choose **Connect friends**.
 
 The [friends API](https://codeforces.com/apiHelp/methods#user.friends) returns the key owner's friends. The web edition signs requests in the browser and sends the API key, timestamp and signature directly to Codeforces. The secret stays in memory for the tab's signed session. The website operator controls the JavaScript, so use your own local build if you prefer.
 
